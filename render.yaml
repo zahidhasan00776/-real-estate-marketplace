@@ -1,0 +1,64 @@
+services:
+  - type: pserv
+    name: rem-ai-service
+    runtime: python
+    plan: 2c-4g
+    region: singapore
+    rootDir: ai-service
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    disk:
+      name: rem-ai-models
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: PORT
+        value: "8000"
+      - key: PRICE_MODEL_PATH
+        value: /var/data/price_model.joblib
+      - key: HF_HOME
+        value: /var/data/huggingface
+      - key: SERVICE_API_KEY
+        generateValue: true
+      - key: MISTRAL_API_KEY
+        sync: false
+      - key: MISTRAL_MODEL
+        value: mistral-small-latest
+  - type: web
+    name: rem-api
+    runtime: node
+    plan: 1c-2g
+    region: singapore
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: AI_SERVICE_URL
+        fromService:
+          type: pserv
+          name: rem-ai-service
+          property: hostport
+      - key: AI_SERVICE_API_KEY
+        fromService:
+          type: pserv
+          name: rem-ai-service
+          envVarKey: SERVICE_API_KEY
+      - key: AI_SERVICE_TIMEOUT_MS
+        value: "45000"
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false

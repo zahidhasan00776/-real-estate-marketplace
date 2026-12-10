@@ -1,0 +1,5 @@
+[project]
+name = "real-estate-marketplace-ai-service"
+version = "1.0.0"
+description = "FastAPI AI, Semantic Search, and ML Valuation Service for Real Estate Marketplace"
+requires-python = ">=3.10"

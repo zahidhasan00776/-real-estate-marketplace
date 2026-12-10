@@ -1,0 +1,16 @@
+{
+  "name": "real-estate-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered Real Estate Marketplace monorepo (React/Vite + Express/MongoDB + FastAPI/LangChain/ML)",
+  "scripts": {
+    "install:frontend": "npm --prefix frontend install",
+    "install:backend": "npm --prefix backend install",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "test:frontend": "npm --prefix frontend test",
+    "test:backend": "npm --prefix backend test",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm run build:frontend"
+  }
+}

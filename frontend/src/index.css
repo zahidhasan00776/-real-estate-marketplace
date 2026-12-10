@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ensure Leaflet map tiles and controls stay properly layered */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 10;
+}
