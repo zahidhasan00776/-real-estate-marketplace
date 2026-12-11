@@ -38,3 +38,5 @@ export const aiRequest = async (path, data) => {
   });
   return response.data?.data;
 };
+
+// Contributor: RATIB HASAN
